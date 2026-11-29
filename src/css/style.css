@@ -66,6 +66,7 @@
     --radius-sm: 10px;
     --radius-pill: 999px;
     --nav-h: 64px;
+    --banner-h: 0px; /* bandeau de recrutement, cf. .jobs-banner */
     --gap: clamp(0.75rem, 2vw, 1.5rem);
     --section-y: clamp(3.5rem, 9vw, 7rem);
 
@@ -327,7 +328,7 @@ html[data-theme="light"] .btn-outline:hover {
 /* --------------------------------------------------------------- Navbar --- */
 .navbar {
     position: fixed;
-    top: var(--gap);
+    top: calc(var(--banner-h) + var(--gap));
     left: var(--gap);
     right: var(--gap);
     z-index: 1000;
@@ -343,11 +344,93 @@ html[data-theme="light"] .btn-outline:hover {
     border: 1px solid var(--outline);
     border-radius: var(--radius);
     box-shadow: var(--shadow-sm);
-    transition: box-shadow 0.3s ease, background-color 0.3s ease;
+    transition: box-shadow 0.3s ease, background-color 0.3s ease, top 0.3s ease;
 }
 
 .navbar.scrolled {
+    top: var(--gap);
     box-shadow: var(--shadow);
+}
+
+/* -------------------------------------------------- Bandeau recrutement --- */
+/* Posé tout en haut quand jobs.nexsim.fr publie des offres (includes/jobs.php).
+   Il défile avec la page ; dès qu'on descend, la barre de navigation remonte à
+   sa place habituelle (.navbar.scrolled). */
+html.has-jobs-banner {
+    --banner-h: 44px;
+}
+
+.jobs-banner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    height: var(--banner-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0 var(--gap);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.92rem;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.jobs-banner:hover .jobs-banner-cta,
+.jobs-banner:focus-visible .jobs-banner-cta {
+    text-decoration: underline;
+}
+
+.jobs-banner:focus-visible {
+    outline: 2px solid var(--on-accent);
+    outline-offset: -4px;
+}
+
+.jobs-banner-badge {
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--on-accent);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    flex: none;
+}
+
+.jobs-banner-text {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.jobs-banner-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 700;
+    flex: none;
+}
+
+@media (max-width: 600px) {
+    html.has-jobs-banner {
+        --banner-h: 40px;
+    }
+
+    .jobs-banner {
+        justify-content: space-between;
+        font-size: 0.85rem;
+        gap: 0.5rem;
+    }
+
+    .jobs-banner-badge {
+        display: none;
+    }
 }
 
 /* Sentinelle posée en haut du document par animations.js : sa sortie de l'écran
@@ -548,7 +631,7 @@ body.drawer-open {
     display: flex;
     align-items: flex-end;
     overflow: hidden;
-    padding: calc(var(--nav-h) + 2 * var(--gap)) 0 clamp(4rem, 10vh, 7rem);
+    padding: calc(var(--banner-h) + var(--nav-h) + 2 * var(--gap)) 0 clamp(4rem, 10vh, 7rem);
     background: var(--bg-deep);
 }
 
@@ -1616,7 +1699,7 @@ footer {
 
 /* ------------------------------------------------------- Pages légales --- */
 .legal-page {
-    padding: calc(var(--nav-h) + 3 * var(--gap)) 0 var(--section-y);
+    padding: calc(var(--banner-h) + var(--nav-h) + 3 * var(--gap)) 0 var(--section-y);
 }
 
 .legal {
@@ -1841,7 +1924,7 @@ html[data-theme="light"] .nexcontrol-light { display: block; }
 
 /* ------------------------------------------------ Kit de communication --- */
 .comm-page {
-    padding: calc(var(--nav-h) + 3 * var(--gap)) 0 var(--section-y);
+    padding: calc(var(--banner-h) + var(--nav-h) + 3 * var(--gap)) 0 var(--section-y);
 }
 
 .comm-head {

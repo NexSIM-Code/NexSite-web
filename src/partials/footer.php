@@ -4,6 +4,7 @@
  * Variable attendue : $isHome (bool).
  */
 require_once __DIR__ . '/../includes/bootstrap.php';
+require_once __DIR__ . '/../includes/jobs.php';
 $isHome = $isHome ?? false;
 $base = $isHome ? '' : 'index.php';
 ?>
@@ -18,6 +19,7 @@ $base = $isHome ? '' : 'index.php';
         <div class="footer-links">
             <a href="mailto:contact@nexsim.fr">contact@nexsim.fr</a>
             <a href="https://www.linkedin.com/company/nexsim/" rel="noopener" target="_blank">LinkedIn</a>
+            <a href="<?= htmlspecialchars(NEXSIM_JOBS_URL . '?lang=' . nexsim_lang()) ?>"><?= t('footer.jobs') ?></a>
             <a href="mentions-legales.php"><?= t('footer.legal') ?></a>
             <a href="politique-de-confidentialite.php"><?= t('footer.privacy') ?></a>
             <a href="communication.php"><?= t('footer.communication') ?></a>

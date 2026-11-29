@@ -8,6 +8,11 @@
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_once __DIR__ . '/../includes/modules.php';
 require_once __DIR__ . '/../includes/assets.php';
+require_once __DIR__ . '/../includes/jobs.php';
+
+/* Bandeau « Nous recrutons » (partials/header.php) : sa présence décale la
+   barre de navigation, d'où la classe posée dès <html>. */
+$nexsimJobsBanner = nexsim_jobs_banner();
 
 $pageTitle = $pageTitle ?? t('seo.home.title');
 $pageDescription = $pageDescription ?? t('seo.home.description');
@@ -41,7 +46,7 @@ if ($isHome) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="<?= htmlspecialchars(nexsim_lang()) ?>"<?= $nexsimTheme === 'light' ? ' data-theme="light"' : '' ?>>
+<html lang="<?= htmlspecialchars(nexsim_lang()) ?>"<?= $nexsimTheme === 'light' ? ' data-theme="light"' : '' ?><?= $nexsimJobsBanner ? ' class="has-jobs-banner"' : '' ?>>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">

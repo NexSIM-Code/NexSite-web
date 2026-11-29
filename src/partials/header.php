@@ -34,7 +34,17 @@ $logoPriority = fn(string $variant): string => $variant === $nexsimTheme
     <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1" fill="currentColor"/><circle cx="20" cy="21" r="1" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></symbol>
     <symbol id="i-arrow-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/></symbol>
 </svg>
+
+<?php if (!empty($nexsimJobsBanner)): ?>
+<!-- Bandeau de recrutement : présent seulement si jobs.nexsim.fr publie des offres (includes/jobs.php). -->
+<a class="jobs-banner" href="<?= htmlspecialchars($nexsimJobsBanner['url']) ?>">
+    <span class="jobs-banner-badge"><?= t('jobs.banner.badge') ?></span>
+    <span class="jobs-banner-text"><?= htmlspecialchars($nexsimJobsBanner['text']) ?></span>
+    <span class="jobs-banner-cta"><?= htmlspecialchars($nexsimJobsBanner['cta']) ?><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+</a>
+<?php endif; ?>
 
 <header class="navbar" role="banner">
     <div class="logo" data-logo-menu="logo-menu">

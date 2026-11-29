@@ -95,6 +95,20 @@ Le déploiement se fait par le workflow manuel **Déployer sur OVH (SFTP)**
 L'option `dry_run`, cochée par défaut, affiche les transferts et suppressions sans rien
 écrire. Secrets requis : `OVH_FTP_HOST`, `OVH_FTP_USER`, `OVH_FTP_PASSWORD`.
 
+## Bandeau « Nous recrutons »
+
+Les offres d'emploi sont publiées sur **jobs.nexsim.fr** (dépôt `NexJobs-web`). Tant qu'au
+moins une offre y est ouverte, un bandeau s'affiche tout en haut de chaque page du site ; le
+pied de page porte en permanence un lien « Recrutement ».
+
+`src/includes/jobs.php` lit côté serveur le flux `https://jobs.nexsim.fr/api/offres.json`
+(délai maximal 1,5 s) et le garde 10 minutes dans le dossier temporaire de PHP. Si le flux
+ne répond pas, le bandeau est simplement masqué et l'échec est mis en cache 5 minutes. Avec
+une seule offre, le bandeau la nomme et mène directement à elle.
+
+En local, le site lit le serveur de développement de NexJobs-web (`http://localhost:8092`) ;
+la variable d'environnement `NEXSIM_JOBS_FEED` permet de viser un autre flux.
+
 ## Identité visuelle
 
 Palette alignée sur l'application NexControl (dominant `#13212B`, surface `#22394A`,

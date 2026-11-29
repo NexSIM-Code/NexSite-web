@@ -358,4 +358,12 @@ return [
     'comm.font.link' => 'Rubik bei Google Fonts',
     'comm.contact.title' => 'Pressekontakt',
     'comm.contact.p' => 'Für ein Interview, hochauflösende Bilder oder eine Nutzungsgenehmigung:',
+
+    // Bandeau de recrutement (includes/jobs.php) et lien du pied de page
+    'jobs.banner.badge' => 'Wir stellen ein',
+    'jobs.banner.count.one' => '{n} offene Stelle bei Nexsim',
+    'jobs.banner.count.other' => '{n} offene Stellen bei Nexsim',
+    'jobs.banner.cta.one' => 'Zur Stelle',
+    'jobs.banner.cta.other' => 'Zu den Stellen',
+    'footer.jobs' => 'Karriere',
 ];
