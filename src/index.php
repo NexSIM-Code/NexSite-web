@@ -2,6 +2,7 @@
 require_once __DIR__ . '/includes/bootstrap.php';
 require_once __DIR__ . '/includes/modules.php';
 require_once __DIR__ . '/includes/images.php';
+require_once __DIR__ . '/includes/team.php';
 
 $isHome = true;
 $pageTitle = t('seo.home.title');
@@ -58,14 +59,8 @@ $renderChips = function () use ($modules, $defaultModule) {
     }
 };
 
-/* Équipe : les noms sont invariables, seules les fonctions sont traduites. */
-$team = [
-        ['name' => 'Jules FERLIN', 'photo' => 'jules.png', 'alt' => 'Jules Ferlin', 'role' => 'team.jules.role'],
-        ['name' => 'Lucas ROMARY', 'photo' => 'lucas.png', 'alt' => 'Lucas Romary', 'role' => 'team.lucas.role'],
-        ['name' => 'Dr Jean-Sébastien BUVAT', 'photo' => 'jean-sebastien.png', 'alt' => 'Dr Jean-Sébastien Buvat', 'role' => 'team.jean-sebastien.role'],
-        ['name' => 'Laurent FAIVRE', 'photo' => 'laurent.png', 'alt' => 'Laurent Faivre', 'role' => 'team.laurent.role'],
-        ['name' => 'Fabrice LAURI', 'photo' => 'fabrice.png', 'alt' => 'Fabrice Lauri', 'role' => 'team.fabrice.role'],
-];
+/* Équipe : source unique dans includes/team.php (cartes, fondateurs JSON-LD, vCard). */
+$team = nexsim_team();
 
 include __DIR__ . '/partials/head.php';
 ?>
@@ -126,9 +121,23 @@ include __DIR__ . '/partials/head.php';
                             ],
                             'sameAs' => ['https://www.linkedin.com/company/nexsim/'],
                             'telephone' => '+33 7 81 13 62 62',
+                            // Les cinq membres de l'équipe sont les fondateurs de NexSIM.
+                            'founder' => array_map(fn($m) => ['@id' => nexsim_team_id($m)], $team),
                             'url' => 'https://www.nexsim.fr/',
                             'vatID' => 'FR62105973325',
                     ],
+                    ...array_map(fn($m) => array_filter([
+                            '@type' => 'Person',
+                            '@id' => nexsim_team_id($m),
+                            'name' => nexsim_team_full_name($m),
+                            'givenName' => $m['given'],
+                            'familyName' => $m['family'],
+                            'honorificPrefix' => $m['prefix'] ?: null,
+                            'jobTitle' => strip_tags(t('team.' . $m['slug'] . '.position')),
+                            'description' => strip_tags(t('team.' . $m['slug'] . '.role')),
+                            'image' => ($photo = nexsim_team_photo_jpeg($m)) ? NEXSIM_SITE_URL . $photo : null,
+                            'worksFor' => ['@id' => 'https://www.nexsim.fr/#organization'],
+                    ]), $team),
                     [
                             '@type' => 'VideoObject',
                             '@id' => 'https://www.nexsim.fr/#video-lusim',
@@ -405,10 +414,24 @@ include __DIR__ . '/partials/head.php';
             </div>
             <div class="team-grid scroll-animated-list">
                 <?php foreach ($team as $member): ?>
+                    <?php $slug = $member['slug']; $fullName = nexsim_team_full_name($member); ?>
                     <div class="card team-member">
-                        <?= nexsim_picture('image/person/' . $member['photo'], $member['alt'], ['class' => 'avatar', 'width' => 104, 'height' => 104]) ?>
-                        <h3><?= htmlspecialchars($member['name']) ?></h3>
-                        <p><?= t($member['role']) ?></p>
+                        <?= nexsim_picture('image/person/' . $member['photo'], $fullName, ['class' => 'avatar', 'width' => 104, 'height' => 104]) ?>
+                        <h3><?= htmlspecialchars(nexsim_team_display_name($member)) ?></h3>
+                        <p class="team-position"><?= t("team.$slug.position") ?></p>
+                        <p class="team-role"><?= t("team.$slug.role") ?></p>
+                        <p class="team-contact">
+                        </p>
+                        <a class="team-vcard" href="vcard.php?m=<?= rawurlencode($slug) ?>" download
+                           aria-label="<?= e('team.vcard.aria', ['name' => $fullName]) ?>">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <circle cx="8" cy="11" r="2.5"/>
+                                <path d="M4.5 17c.6-1.8 2-2.8 3.5-2.8s2.9 1 3.5 2.8M14 9h5M14 13h4"/>
+                            </svg>
+                            <?= t('team.vcard') ?>
+                        </a>
                     </div>
                 <?php endforeach; ?>
             </div>

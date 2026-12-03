@@ -20,6 +20,7 @@ src/                         # racine web : exactement ce qui part en production
 ├── mentions-legales.php
 ├── politique-de-confidentialite.php
 ├── 404.php
+├── vcard.php                # carte de visite d'un membre (vcard.php?m=<slug>), équipe dans includes/team.php
 ├── .htaccess                # cache, compression, types MIME : fait foi en production
 ├── includes/                # bootstrap, i18n, cookies, images (<picture>), modules 3D
 ├── partials/                # head, header, footer
@@ -29,7 +30,7 @@ src/                         # racine web : exactement ce qui part en production
 ├── modeles/lusim.glb        # modèle 3D du LuSIM
 ├── videos/                  # vidéo du hero (MP4 desktop + 720p mobile, poster)
 └── sitemap.xml  robots.txt
-tools/build-images.mjs       # déclinaisons AVIF/WebP + manifeste
+tools/build-images.mjs       # déclinaisons AVIF/WebP (+ JPEG des portraits pour les vCard) + manifeste
 nginx/default.conf           # dev uniquement, miroir du .htaccess
 Dockerfile                   # image Apache de pré-production
 docker-compose.yml           # pré-production (image du registre)

@@ -34,10 +34,13 @@ const GROUPS = [
         ],
     },
     {
-        /* Portraits de l'équipe : affichés en cercle de 104 px CSS. */
+        /* Portraits de l'équipe : affichés en cercle de 104 px CSS. Un JPEG de
+           256 px s'y ajoute pour les cartes de visite (vcard.php) et les données
+           structurées : les carnets d'adresses ne lisent ni l'AVIF ni le WebP. */
         name: 'portrait',
         widths: [104, 208, 312],
         quality: { avif: 55, webp: 80 },
+        jpeg: { width: 256, quality: 82 },
         dir: 'image/person',
     },
     {
@@ -101,6 +104,20 @@ for (const group of GROUPS) {
                 entry.variants[format].push({ width, file });
                 totalOut += buffer.length;
             }
+        }
+
+        if (group.jpeg) {
+            const width = Math.min(group.jpeg.width, meta.width);
+            const buffer = await sharp(src)
+                .resize({ width, withoutEnlargement: true })
+                .flatten({ background: '#ffffff' })
+                .jpeg({ quality: group.jpeg.quality, mozjpeg: true })
+                .toBuffer();
+            const digest = createHash('sha256').update(buffer).digest('hex').slice(0, 8);
+            const file = `${basename(outBase)}-${width}.${digest}.jpg`;
+            await writeFile(join(dirname(outBase), file), buffer);
+            entry.variants.jpeg = [{ width, file }];
+            totalOut += buffer.length;
         }
 
         manifest[rel] = entry;
