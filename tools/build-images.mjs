@@ -29,7 +29,7 @@ const GROUPS = [
         files: [
             'image/nexcontrol_dark.png',
             'image/nexcontrol_light.png',
-            'image/vr.jpeg',
+            'image/vr.png',
             'image/lusim-vr.png',
         ],
     },

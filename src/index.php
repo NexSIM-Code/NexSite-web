@@ -346,7 +346,7 @@ include __DIR__ . '/partials/head.php';
                     <p class="split-note"><?= t('num.vr.note') ?></p>
                 </div>
                 <div class="image-content card scroll-fade-in">
-                    <?= nexsim_picture('image/vr.jpeg', t('num.vr.img.alt'), ['sizes' => $illustrationSizes]) ?>
+                    <?= nexsim_picture('image/vr.png', t('num.vr.img.alt'), ['sizes' => $illustrationSizes]) ?>
                 </div>
             </div>
         </div>

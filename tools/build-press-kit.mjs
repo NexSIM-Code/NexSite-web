@@ -87,7 +87,7 @@ done('nexcontrol-icone-512.png');
 const VISUALS = [
     { src: 'videos/poster.jpg', name: 'lusim-simulateur-pulmonaire.jpg', width: 1920 },
     { src: 'image/lusim-vr.png', name: 'lusim-realite-virtuelle.png' },
-    { src: 'image/vr.jpeg', name: 'nexvr-realite-virtuelle.jpg', width: 1600 },
+    { src: 'image/vr.png', name: 'nexvr-realite-virtuelle.jpg', width: 1600 },
     { src: 'image/nexcontrol_dark.png', name: 'nexcontrol-capture-theme-sombre.jpg', width: 1600 },
     { src: 'image/nexcontrol_light.png', name: 'nexcontrol-capture-theme-clair.jpg', width: 1600 },
 ];
